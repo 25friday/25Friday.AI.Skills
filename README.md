@@ -41,52 +41,42 @@ The `-g` flag installs into your user directory, so the skill is available in ev
 
 Once installed, a skill is picked up by the agent automatically. The agent reads each skill's `description` and loads the full instructions when a task matches. You can also call a skill by name in agents that support it, for example `/<skill-name>` in Claude Code.
 
-| Command | Purpose |
-| --- | --- |
-| `npx skills list` | List installed skills |
-| `npx skills check` | Check for available updates |
-| `npx skills update` | Update installed skills |
-| `npx skills remove <skill-name>` | Remove a skill |
-| `npx skills install` | Restore skills from `skills-lock.json` |
+```bash
+npx skills list                 # List installed skills
+npx skills check                # Check for available updates
+npx skills update               # Update installed skills
+npx skills remove <skill-name>  # Remove a skill
+npx skills install              # Restore skills from skills-lock.json
+```
 
 ## Skills
 
 ### Planning and design
 
-| Skill | Description |
-| --- | --- |
-| [`show-me`](skills/show-me) | Previews a change before it is built: a file tree of new, changed and deleted files, a before/after snippet per file, reused helpers and affected callers, then waits for approval. |
-| [`grill-me`](skills/grill-me) | Interviews the user in rounds about a plan or decision until every open question is settled, with a recommended answer for each, and saves the discussion verbatim. |
+- **[show-me](skills/show-me)**: Previews a change before it is built: a file tree of new, changed and deleted files, a before/after snippet per file, reused helpers and affected callers, then waits for approval.
+- **[grill-me](skills/grill-me)**: Interviews the user in rounds about a plan or decision until every open question is settled, with a recommended answer for each, and saves the discussion verbatim.
 
 ### Multi-agent orchestration
 
-| Skill | Description |
-| --- | --- |
-| [`coordinate`](skills/coordinate) | Runs worker agents on a coding task while a read-only adversarial reviewer catches scope creep, drift and reinvention on each small delta before the code lands. |
-| [`steer`](skills/steer) | Steers several worker agents on one task in three lanes: parallel splits, competing attempts or model bakeoffs, and long unattended goal runs. |
-| [`handoff`](skills/handoff) | Compacts the current conversation into a handoff document another agent can pick up. |
+- **[coordinate](skills/coordinate)**: Runs worker agents on a coding task while a read-only adversarial reviewer catches scope creep, drift and reinvention on each small delta before the code lands.
+- **[steer](skills/steer)**: Steers several worker agents on one task in three lanes: parallel splits, competing attempts or model bakeoffs, and long unattended goal runs.
+- **[handoff](skills/handoff)**: Compacts the current conversation into a handoff document another agent can pick up.
 
 ### Verification and quality
 
-| Skill | Description |
-| --- | --- |
-| [`green`](skills/green) | Runs and repairs the repository's complete local CI gate across all workspaces until every required check passes from a clean start. |
-| [`prove-me`](skills/prove-me) | Verifies a claim, bug report or explanation with two independent, blind adversarial investigators and tiered evidence. |
-| [`correct`](skills/correct) | Finds recurring agent mistakes in a repository and blocks each class through architecture, types, lints or tests proven against past errors. |
+- **[green](skills/green)**: Runs and repairs the repository's complete local CI gate across all workspaces until every required check passes from a clean start.
+- **[prove-me](skills/prove-me)**: Verifies a claim, bug report or explanation with two independent, blind adversarial investigators and tiered evidence.
+- **[correct](skills/correct)**: Finds recurring agent mistakes in a repository and blocks each class through architecture, types, lints or tests proven against past errors.
 
 ### GitHub workflow
 
-| Skill | Description |
-| --- | --- |
-| [`github-babysit-pr`](skills/github-babysit-pr) | Watches a pull request until it is ready: required checks green, review bots finished, threads resolved, branch up to date with its base. |
-| [`write-for-prs`](skills/write-for-prs) | Drafts and posts GitHub comments, review replies and thread resolutions, with secret checks and post-verification. |
+- **[github-babysit-pr](skills/github-babysit-pr)**: Watches a pull request until it is ready: required checks green, review bots finished, threads resolved, branch up to date with its base.
+- **[write-for-prs](skills/write-for-prs)**: Drafts and posts GitHub comments, review replies and thread resolutions, with secret checks and post-verification.
 
 ### Skill authoring
 
-| Skill | Description |
-| --- | --- |
-| [`skill-creator`](skills/skill-creator) | Creates, edits, audits and validates skills against the collection's writing rules, including description discovery tests. |
-| [`write-for-agents`](skills/write-for-agents) | Rules for wording any document an agent reads: skill descriptions as triggers, progressive disclosure, invocation choice and router skills. |
+- **[skill-creator](skills/skill-creator)**: Creates, edits, audits and validates skills against the collection's writing rules, including description discovery tests.
+- **[write-for-agents](skills/write-for-agents)**: Rules for wording any document an agent reads: skill descriptions as triggers, progressive disclosure, invocation choice and router skills.
 
 Each skill is self-contained: anything it links to is bundled in its own `references/` folder, so it works when installed alone. Skills that delegate to other agents pick models by role (`worker`, `fast`, `deep`, `reviewer`); map those roles to your own models in the skill's `references/models.md`.
 
@@ -147,11 +137,9 @@ Then open a pull request with the new skill and a row for it in the table above.
 
 Some skills are adapted from open-source collections, used under the MIT License:
 
-| Source | License | Used in |
-| --- | --- | --- |
-| [pstack](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) by Lauren Tan | [MIT](https://github.com/cursor/plugins/blob/main/harness/pstack/claude-code/LICENSE) | `correct`, and the architecture and principle references bundled in `steer` and `correct` |
-| [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock | [MIT](https://github.com/mattpocock/skills/blob/main/LICENSE) | `handoff`, `grill-me`, `write-for-agents`, and the writing references bundled in `skill-creator` |
-| [scanr](https://github.com/nikuscs/scanr) | [MIT](https://github.com/nikuscs/scanr/blob/main/LICENSE) | The TypeScript code scan reference bundled in `show-me`, `coordinate` and `steer` |
+- [pstack](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code) by Lauren Tan, [MIT](https://github.com/cursor/plugins/blob/main/harness/pstack/claude-code/LICENSE) license: `correct`, and the architecture and principle references bundled in `steer` and `correct`
+- [mattpocock/skills](https://github.com/mattpocock/skills) by Matt Pocock, [MIT](https://github.com/mattpocock/skills/blob/main/LICENSE) license: `handoff`, `grill-me`, `write-for-agents`, and the writing references bundled in `skill-creator`
+- [scanr](https://github.com/nikuscs/scanr), [MIT](https://github.com/nikuscs/scanr/blob/main/LICENSE) license: the TypeScript code scan reference bundled in `show-me`, `coordinate` and `steer`
 
 The full license texts are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
