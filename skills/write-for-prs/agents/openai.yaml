@@ -1,0 +1,4 @@
+interface:
+  display_name: "Write for PRs"
+  short_description: "Write GitHub PR comments"
+  default_prompt: "Use $write-for-prs when posting this comment on my behalf."
