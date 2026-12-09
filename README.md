@@ -1,0 +1,1 @@
+# 25Friday.AI.Skills
