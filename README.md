@@ -68,6 +68,13 @@ npx skills install              # Restore skills from skills-lock.json
 - **[prove-me](skills/prove-me)**: Verifies a claim, bug report or explanation with two independent, blind adversarial investigators and tiered evidence.
 - **[correct](skills/correct)**: Finds recurring agent mistakes in a repository and blocks each class through architecture, types, lints or tests proven against past errors.
 
+### House-rules code review
+
+- **[mine-house-rules](skills/mine-house-rules)**: Reads one project and proposes the house rules its code already follows, each with a count, an example and its exceptions. Proposes only; a person confirms every rule.
+- **[review-house-rules](skills/review-house-rules)**: Reviews the current branch's changes against the team's confirmed house rules, citing the rule and its example file for every finding. Reports only.
+- **[review-cold](skills/review-cold)**: Reviews the same changes in a fresh session with no house rules or earlier review, to find what the rules do not cover. Reports only.
+- **[review-report](skills/review-report)**: Merges the house-rules and cold reviews into one self-contained HTML report (found by both, only with the rules, only cold) with a verdict to mark on every finding.
+
 ### GitHub workflow
 
 - **[github-babysit-pr](skills/github-babysit-pr)**: Watches a pull request until it is ready: required checks green, review bots finished, threads resolved, branch up to date with its base.
