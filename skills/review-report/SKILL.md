@@ -1,6 +1,6 @@
 ---
 name: review-report
-description: Merge review-house-rules.md and review-cold.md into one HTML report - found by both, only with the rules, only cold - with a verdict to mark on every finding. Use after both reviews ran, for 'merge the reviews', 'the review report', '/review-report'.
+description: Merge a rules review and a cold review of the same branch into one HTML report - found by both, only with the rules, only cold - with a verdict to mark on every finding. Use when both reviews exist and the user asks to merge them, for the review report, or '/review-report'.
 ---
 
 # Review report

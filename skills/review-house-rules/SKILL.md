@@ -1,6 +1,6 @@
 ---
 name: review-house-rules
-description: Review the current branch's changes against our house rules. Use when asked to "review against our rules" or before opening a pull request. Reports only, never edits code.
+description: Review the current branch's changes against our house rules. Use when asked to 'review against our rules', or before opening a pull request. Reports only, never edits code.
 ---
 
 # House rules review

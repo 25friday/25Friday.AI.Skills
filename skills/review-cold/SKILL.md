@@ -1,6 +1,6 @@
 ---
 name: review-cold
-description: Review the current branch's changes knowing nothing - no house rules, no earlier review, no plan. Run it in a fresh session, after review-house-rules, to find what the rules do not cover. Reports only, never edits code.
+description: Review the current branch's changes cold - no house rules, no earlier review, no plan - to find what the rules do not cover. Use when asked for a cold review, a review without the rules, or '/review-cold', in a fresh session. Reports only, never edits code.
 ---
 
 # Cold review
