@@ -89,13 +89,21 @@ Each skill is self-contained: anything it links to is bundled in its own `refere
 
 ## Hooks
 
-A small safety guard that checks every shell command before it runs, in Claude Code, Codex, Cursor, Grok and Pi. Hooks are not skills, so `npx skills add` does not install them. Install them with `bun hooks/sync.ts`; see [hooks/](hooks) for the rules and setup.
+A small safety guard that checks every shell command before it runs, in Claude Code, Codex, Cursor, Grok and Pi. Hooks are not skills, so `npx skills add` does not install them. Install them from a clone of this repository with [Bun](https://bun.sh) and `jq`:
+
+```bash
+git clone https://github.com/25friday/25Friday.AI.Skills.git
+bun 25Friday.AI.Skills/hooks/sync.ts --dry-run   # Show what would change
+bun 25Friday.AI.Skills/hooks/sync.ts             # Install or update
+```
+
+`sync.ts` copies the guard to `~/.agents/hooks` and adds it to every harness it finds, keeping your other hooks. Run it again to update. The starter rules deny database drops and ask before a force push or opening or merging a pull request; add your own in `~/.agents/hooks/guard.config.ts`. See [hooks/](hooks) for the rule syntax and what each harness supports.
 
 > **macOS and Linux only.** The guard is a bash script and the configs point at `~/.agents/hooks`; Windows needs its own adaptation.
 
 ## Repository structure
 
-Every skill lives in its own folder under `skills/`. The folder name matches the skill's `name`.
+Every skill lives in its own folder under `skills/`. The folder name matches the skill's `name`. The safety guard lives in `hooks/`.
 
 ```
 skills/
@@ -103,6 +111,11 @@ skills/
     ├── SKILL.md        Required. Frontmatter and instructions
     ├── references/     Optional. Longer documents and bundled copies of anything the skill links to
     └── scripts/        Optional. Helper scripts the skill runs
+hooks/
+├── guard.config.ts     The guard's rules
+├── guard.sh            The guard every harness runs
+├── install/            The hook entry for each harness
+└── sync.ts             Installs the guard into every harness
 ```
 
 ## Creating a skill
