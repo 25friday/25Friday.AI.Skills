@@ -1,6 +1,6 @@
 ---
 name: mine-house-rules
-description: Read one project and propose the house rules its code already follows, each with a count, an example and its exceptions. Proposes only - never writes a rule file. Use for 'mine the house rules', 'what conventions does this project follow', '/mine-house-rules' on a folder.
+description: Read one project and propose the house rules its code already follows, each with a count, an example and its exceptions. Proposes only - never writes a rule file. Use for 'mine the house rules', 'what conventions does this project follow', '/mine-house-rules <folder>'.
 ---
 
 # Mine house rules
