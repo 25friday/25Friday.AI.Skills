@@ -1,0 +1,24 @@
+{
+  "rules": [
+    {
+      "level": "deny",
+      "regex": "^((dropdb|dropuser))( |$)",
+      "reason": "database drops are blocked"
+    },
+    {
+      "level": "deny",
+      "regex": "^(psql .*(drop|DROP) (database|DATABASE|table|TABLE))",
+      "reason": "database drops are blocked"
+    },
+    {
+      "level": "ask",
+      "regex": "^(git push) (.* )?(--force|-f)([ =]|$)",
+      "reason": "force push needs your approval"
+    },
+    {
+      "level": "ask",
+      "regex": "^(gh pr (create|merge))( |$)",
+      "reason": "opening or merging a pull request needs your approval"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      { "command": "~/.agents/hooks/guard.sh --runtime cursor", "matcher": "Shell", "timeout": 10, "failClosed": true }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [{ "type": "command", "command": "~/.agents/hooks/guard.sh --runtime codex", "timeout": 10 }]
+      }
+    ]
+  }
+}

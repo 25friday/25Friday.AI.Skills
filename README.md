@@ -87,6 +87,12 @@ npx skills install              # Restore skills from skills-lock.json
 
 Each skill is self-contained: anything it links to is bundled in its own `references/` folder, so it works when installed alone. Skills that delegate to other agents pick models by role (`worker`, `fast`, `deep`, `reviewer`); map those roles to your own models in the skill's `references/models.md`.
 
+## Hooks
+
+A small safety guard that checks every shell command before it runs, in Claude Code, Codex, Cursor, Grok and Pi. Hooks are not skills, so `npx skills add` does not install them. Install them with `bun hooks/sync.ts`; see [hooks/](hooks) for the rules and setup.
+
+> **macOS and Linux only.** The guard is a bash script and the configs point at `~/.agents/hooks`; Windows needs its own adaptation.
+
 ## Repository structure
 
 Every skill lives in its own folder under `skills/`. The folder name matches the skill's `name`.
